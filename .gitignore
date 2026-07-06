@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+server/logs/state.json
+server/logs/server.log
+server/uploads/resumes
+client/.next
+client/node_modules
+server/node_modules
