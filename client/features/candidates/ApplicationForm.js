@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { apiFetch } from '@/lib/api';
-import { Button, Input, Card } from '@/components/ui';
+import { Alert, Button, Input, Card } from '@/components/ui';
 
 const applicationSchema = z.object({
   name: z.string().min(2),
@@ -54,19 +54,19 @@ export function ApplicationForm({ jobId }) {
           <div>
             <label className='field-label'>Full name</label>
             <Input placeholder='John Doe' {...register('name')} />
-            {errors.name ? <p className='mt-2 text-sm text-rose-200'>{errors.name.message}</p> : null}
+            {errors.name ? <p className='mt-2 text-sm text-rose-600 dark:text-rose-200'>{errors.name.message}</p> : null}
           </div>
           <div>
             <label className='field-label'>Email</label>
             <Input type='email' placeholder='john@example.com' {...register('email')} />
-            {errors.email ? <p className='mt-2 text-sm text-rose-200'>{errors.email.message}</p> : null}
+            {errors.email ? <p className='mt-2 text-sm text-rose-600 dark:text-rose-200'>{errors.email.message}</p> : null}
           </div>
         </div>
 
         <div>
           <label className='field-label'>Phone</label>
           <Input placeholder='+91 98765 43210' {...register('phone')} />
-          {errors.phone ? <p className='mt-2 text-sm text-rose-200'>{errors.phone.message}</p> : null}
+          {errors.phone ? <p className='mt-2 text-sm text-rose-600 dark:text-rose-200'>{errors.phone.message}</p> : null}
         </div>
 
         <div>
@@ -74,22 +74,22 @@ export function ApplicationForm({ jobId }) {
           <input
             type='file'
             accept='.pdf,.txt,.doc,.docx,application/pdf,text/plain'
-            className='field-input py-2.5 file:mr-4 file:rounded-xl file:border-0 file:bg-white file:px-4 file:py-2 file:text-sm file:font-semibold file:text-slate-950'
+            className='field-input py-2.5 file:mr-4 file:rounded-xl file:border-0 file:bg-fg file:px-4 file:py-2 file:text-sm file:font-semibold file:text-bg'
             onChange={(event) => setValue('resume', event.target.files)}
           />
-          {errors.resume ? <p className='mt-2 text-sm text-rose-200'>Upload a resume file.</p> : null}
+          {errors.resume ? <p className='mt-2 text-sm text-rose-600 dark:text-rose-200'>Upload a resume file.</p> : null}
         </div>
 
-        {error ? <div className='rounded-2xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-100'>{error}</div> : null}
+        {error ? <Alert>{error}</Alert> : null}
 
         <Button type='submit' className='w-full' disabled={isSubmitting}>{isSubmitting ? 'Submitting...' : 'Submit application'}</Button>
       </form>
 
       {result ? (
-        <div className='mt-6 rounded-[24px] border border-emerald-400/20 bg-emerald-400/10 p-4 text-sm text-emerald-100'>
+        <Alert tone='success' className='mt-6 rounded-[24px] p-4'>
           Application submitted and workflow started.
-          <div className='mt-2 text-white/80'>Workflow ID: {result.workflow.id}</div>
-        </div>
+          <div className='mt-2 text-fg/80'>Workflow ID: {result.workflow.id}</div>
+        </Alert>
       ) : null}
     </Card>
   );

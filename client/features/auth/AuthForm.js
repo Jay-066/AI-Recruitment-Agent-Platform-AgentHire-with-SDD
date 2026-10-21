@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { useRouter } from 'next/navigation';
 import { apiFetch } from '@/lib/api';
 import useAppStore from '@/store/useAppStore';
-import { Badge, Button, Input, Card } from '@/components/ui';
+import { Alert, Button, Input, Card } from '@/components/ui';
 
 const loginSchema = z.object({
   email: z.string().email('Enter a valid email'),
@@ -45,12 +45,9 @@ export function AuthForm({ mode = 'login' }) {
 
   return (
     <Card className='max-w-lg'>
-      <div className='mb-6 flex items-center justify-between gap-3'>
-        <div>
-          <p className='text-xs uppercase tracking-[0.25em] text-white/45'>{mode === 'login' ? 'Welcome back' : 'Create account'}</p>
-          <h1 className='mt-2 text-3xl font-semibold text-white'>{mode === 'login' ? 'Log in to the control room' : 'Launch your recruiting workspace'}</h1>
-        </div>
-        <Badge tone='info'>Demo ready</Badge>
+      <div className='mb-6'>
+        <p className='text-xs uppercase tracking-[0.25em] text-fg/45'>{mode === 'login' ? 'Welcome back' : 'Create account'}</p>
+        <h1 className='mt-2 text-3xl font-semibold text-fg'>{mode === 'login' ? 'Log in to the control room' : 'Launch your recruiting workspace'}</h1>
       </div>
 
       <form className='space-y-4' onSubmit={handleSubmit(onSubmit)}>
@@ -58,23 +55,23 @@ export function AuthForm({ mode = 'login' }) {
           <div>
             <label className='field-label'>Name</label>
             <Input placeholder='Jayanth' {...register('name')} />
-            {errors.name ? <p className='mt-2 text-sm text-rose-200'>{errors.name.message}</p> : null}
+            {errors.name ? <p className='mt-2 text-sm text-rose-600 dark:text-rose-200'>{errors.name.message}</p> : null}
           </div>
         ) : null}
 
         <div>
           <label className='field-label'>Email</label>
           <Input type='email' placeholder='recruiter@demo.com' {...register('email')} />
-          {errors.email ? <p className='mt-2 text-sm text-rose-200'>{errors.email.message}</p> : null}
+          {errors.email ? <p className='mt-2 text-sm text-rose-600 dark:text-rose-200'>{errors.email.message}</p> : null}
         </div>
 
         <div>
           <label className='field-label'>Password</label>
           <Input type='password' placeholder='Recruiter123!' {...register('password')} />
-          {errors.password ? <p className='mt-2 text-sm text-rose-200'>{errors.password.message}</p> : null}
+          {errors.password ? <p className='mt-2 text-sm text-rose-600 dark:text-rose-200'>{errors.password.message}</p> : null}
         </div>
 
-        {error ? <div className='rounded-2xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-100'>{error}</div> : null}
+        {error ? <Alert>{error}</Alert> : null}
 
         <Button className='w-full py-3 text-base' type='submit' disabled={isSubmitting}>
           {isSubmitting ? 'Working...' : mode === 'login' ? 'Log in' : 'Create account'}
@@ -82,9 +79,9 @@ export function AuthForm({ mode = 'login' }) {
       </form>
 
       {mode === 'login' ? (
-        <div className='mt-6 rounded-[24px] border border-white/10 bg-white/5 p-4 text-sm text-white/65'>
+        <div className='mt-6 rounded-[24px] border border-fg/10 bg-fg/5 p-4 text-sm text-fg/65'>
           Demo credentials are pre-seeded on the backend.
-          <div className='mt-2 font-medium text-white'>recruiter@demo.com / Recruiter123!</div>
+          <div className='mt-2 font-medium text-fg'>recruiter@demo.com / Recruiter123!</div>
         </div>
       ) : null}
     </Card>

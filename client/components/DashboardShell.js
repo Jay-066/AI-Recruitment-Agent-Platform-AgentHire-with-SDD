@@ -6,12 +6,15 @@ import { usePathname, useRouter } from 'next/navigation';
 import { LogOut, LayoutDashboard, Briefcase, Users, Workflow, BarChart3, Plus } from 'lucide-react';
 import useAppStore from '@/store/useAppStore';
 import { apiFetch } from '@/lib/api';
-import { Button, NavLinkButton } from '@/components/ui';
+import { Alert, Avatar, Button } from '@/components/ui';
+import { Logo, LogoMark } from '@/components/Logo';
+import { NavTabs } from '@/components/NavTabs';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 const navItems = [
   { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
-  { href: '/dashboard/jobs', label: 'Jobs', icon: Briefcase },
   { href: '/dashboard/jobs/create', label: 'Create job', icon: Plus },
+  { href: '/dashboard/jobs', label: 'Jobs', icon: Briefcase },
   { href: '/dashboard/candidates', label: 'Candidates', icon: Users },
   { href: '/dashboard/workflows', label: 'Workflows', icon: Workflow },
   { href: '/dashboard/analytics', label: 'Analytics', icon: BarChart3 }
@@ -59,6 +62,12 @@ export function DashboardShell({ children }) {
     };
   }, [clearAuth, router, setAuth, token]);
 
+  // The page mounts only after the loading screen, and Next.js scrolls a newly mounted
+  // page into view, which would hide the mobile top bar and tabs. Start at the top instead.
+  useEffect(() => {
+    if (!loading) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [loading]);
+
   function handleLogout() {
     clearAuth();
     router.push('/login');
@@ -66,80 +75,69 @@ export function DashboardShell({ children }) {
 
   if (loading) {
     return (
-      <div className='min-h-screen bg-aurora px-6 py-24 text-white'>
-        <div className='mx-auto max-w-3xl animate-fadeUp rounded-[32px] border border-white/10 bg-white/5 p-8 text-center shadow-soft'>
-          <p className='text-sm uppercase tracking-[0.3em] text-white/45'>Loading workspace</p>
-          <h1 className='mt-4 text-3xl font-semibold'>Preparing your recruitment console</h1>
-          <p className='mt-3 text-white/60'>Verifying your session and loading the latest workflow state.</p>
+      <div className='flex min-h-screen items-center justify-center bg-aurora px-6 text-fg surface-grid'>
+        <div className='w-full max-w-md animate-fadeUp rounded-[32px] border border-fg/10 bg-fg/5 p-8 text-center shadow-soft'>
+          <LogoMark className='mx-auto h-12 w-12 animate-pulse' />
+          <p className='mt-6 text-sm uppercase tracking-[0.3em] text-fg/45'>Loading workspace</p>
+          <h1 className='mt-3 text-2xl font-semibold'>Preparing your recruitment console</h1>
+          <p className='mt-3 text-fg/60'>Verifying your session and loading the latest workflow state.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className='min-h-screen bg-aurora text-white'>
+    <div className='surface-grid min-h-screen bg-aurora text-fg'>
       <div className='mx-auto flex max-w-7xl gap-6 px-4 py-6 md:px-6'>
-        <aside className='sticky top-6 hidden h-[calc(100vh-3rem)] w-72 shrink-0 flex-col justify-between rounded-[32px] border border-white/10 bg-white/5 p-5 backdrop-blur-xl lg:flex'>
+        <aside className='sticky top-6 hidden h-[calc(100vh-3rem)] w-72 shrink-0 flex-col justify-between overflow-y-auto rounded-[32px] border border-fg/10 bg-fg/5 p-5 shadow-soft lg:flex'>
           <div>
-            <Link href='/' className='mb-6 flex items-center gap-3'>
-              <div className='flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-emerald-300 text-slate-950 shadow-glow'>
-                AI
-              </div>
-              <div>
-                <div className='text-xs font-semibold uppercase tracking-[0.28em] text-white/45'>Recruitment OS</div>
-                <div className='text-lg font-semibold text-white'>Control room</div>
-              </div>
+            <Link href='/' className='group mb-8 block rounded-2xl'>
+              <Logo subtitle='Control room' />
             </Link>
-            <div className='space-y-1'>
-              {navItems.map((item) => {
-                const ActiveIcon = item.icon;
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm transition ${active ? 'bg-white text-slate-950' : 'text-white/70 hover:bg-white/[0.08] hover:text-white'}`}
-                  >
-                    <ActiveIcon className='h-4 w-4' />
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </div>
+            <NavTabs items={navItems} activeHref={pathname} />
           </div>
-          <div className='rounded-[24px] border border-white/10 bg-slate-950/60 p-4'>
-            <div className='text-xs uppercase tracking-[0.22em] text-white/45'>Signed in</div>
-            <div className='mt-2 font-medium text-white'>{user?.name || 'Recruiter'}</div>
-            <div className='text-sm text-white/55'>{user?.email || ''}</div>
-            <Button className='mt-4 w-full justify-center' variant='secondary' onClick={handleLogout}>
-              <LogOut className='mr-2 h-4 w-4' />
-              Log out
-            </Button>
+
+          <div className='mt-6 space-y-3'>
+            <div className='flex items-center justify-between gap-3 rounded-[20px] border border-fg/10 bg-bg/60 py-2 pl-4 pr-2'>
+              <span className='text-xs font-semibold uppercase tracking-[0.22em] text-fg/45'>Theme</span>
+              <ThemeToggle />
+            </div>
+            <div className='rounded-[24px] border border-fg/10 bg-bg/60 p-4'>
+              <div className='flex items-center gap-3'>
+                <Avatar name={user?.name} />
+                <div className='min-w-0'>
+                  <div className='truncate font-medium text-fg'>{user?.name || 'Recruiter'}</div>
+                  <div className='truncate text-sm text-fg/55'>{user?.email || ''}</div>
+                </div>
+              </div>
+              <Button className='mt-4 w-full justify-center' variant='secondary' onClick={handleLogout}>
+                <LogOut className='mr-2 h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5' />
+                Log out
+              </Button>
+            </div>
           </div>
         </aside>
 
         <main className='min-w-0 flex-1'>
-          <div className='mb-6 flex items-center justify-between gap-4 rounded-[28px] border border-white/10 bg-white/5 px-5 py-4 backdrop-blur-xl lg:hidden'>
-            <div>
-              <div className='text-xs uppercase tracking-[0.28em] text-white/45'>Recruitment OS</div>
-              <div className='text-lg font-semibold'>{user?.name || 'Recruiter'}</div>
+          <div className='mb-4 flex items-center justify-between gap-3 rounded-[28px] border border-fg/10 bg-fg/5 px-4 py-3 lg:hidden'>
+            <Link href='/' className='group flex min-w-0 items-center gap-3 rounded-2xl'>
+              <LogoMark />
+              <div className='min-w-0'>
+                <div className='whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.2em] text-fg/45'>Signed in</div>
+                <div className='truncate font-semibold'>{user?.name || 'Recruiter'}</div>
+              </div>
+            </Link>
+            <div className='flex shrink-0 items-center gap-2'>
+              <ThemeToggle />
+              <Button variant='secondary' className='px-3' onClick={handleLogout} aria-label='Log out'>
+                <LogOut className='h-4 w-4' />
+              </Button>
             </div>
-            <Button variant='secondary' onClick={handleLogout}>Log out</Button>
           </div>
 
-          {shellError ? (
-            <div className='mb-4 rounded-2xl border border-rose-400/20 bg-rose-400/10 px-4 py-3 text-sm text-rose-100'>
-              {shellError}
-            </div>
-          ) : null}
+          {shellError ? <Alert className='mb-4'>{shellError}</Alert> : null}
 
-          <div className='mb-6 flex flex-wrap gap-2 lg:hidden'>
-            {navItems.map((item) => (
-              <NavLinkButton key={item.href} href={item.href} active={pathname === item.href}>
-                {item.label}
-              </NavLinkButton>
-            ))}
-          </div>
+          <NavTabs items={navItems} activeHref={pathname} orientation='horizontal' className='mb-6 lg:hidden' />
 
           {children}
         </main>
@@ -147,5 +145,3 @@ export function DashboardShell({ children }) {
     </div>
   );
 }
-
-
