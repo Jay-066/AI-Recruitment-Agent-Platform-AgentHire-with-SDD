@@ -1,0 +1,27 @@
+# Render Blueprint for the Agentic Hire AI backend (Express API).
+# In Render: New > Blueprint > pick this repository > Apply.
+#
+# The commands run from the repository root and change into server/, so the server can still
+# read the hiring rules in ../specs at runtime.
+services:
+  - type: web
+    name: agentic-hire-api
+    runtime: node
+    plan: free
+    buildCommand: cd server && npm ci
+    startCommand: cd server && npm start
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - server/**
+        - specs/**
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Signs login tokens. Render generates a random value once; keep it secret.
+      - key: JWT_SECRET
+        generateValue: true
+      # The free plan wipes the file-backed store on every restart, so reload the demo jobs and
+      # candidates each time the server starts.
+      - key: SEED_DEMO_DATA
+        value: "true"
