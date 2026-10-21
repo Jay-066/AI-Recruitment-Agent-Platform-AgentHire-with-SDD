@@ -2,13 +2,13 @@
 PROJECT NAME
 ====================================================================
 
-AI Recruitment Organization
+Agentic Hire AI : Multi-Agent Recruitment Platform
 
 ====================================================================
 PROJECT TYPE
 ====================================================================
 
-Spec-Driven Multi-Agent Recruitment Platform
+Multi-Agent Recruitment Platform built with Spec-Driven Development (SDD)
 
 ====================================================================
 PRIMARY OBJECTIVE
@@ -33,7 +33,7 @@ This IS:
 - RAG system
 - ATS platform
 - multi-agent system
-- spec-driven architecture
+- Spec-Driven Development (SDD)
 
 ====================================================================
 IMPORTANT PROJECT STRUCTURE UPDATE
@@ -54,7 +54,7 @@ USE THE EXISTING STRUCTURE ONLY.
 CORE ARCHITECTURAL PRINCIPLE
 ====================================================================
 
-ALL BUSINESS LOGIC MUST BE SPEC-DRIVEN.
+ALL BUSINESS LOGIC MUST COME FROM SPECS (SPEC-DRIVEN DEVELOPMENT, SDD).
 
 NEVER hardcode:
 - hiring thresholds
@@ -534,7 +534,7 @@ Fields:
 - created_at
 
 ====================================================================
-SPEC-DRIVEN DEVELOPMENT RULES
+SPEC-DRIVEN DEVELOPMENT (SDD) RULES
 ====================================================================
 
 IMPORTANT:

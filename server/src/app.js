@@ -13,6 +13,10 @@ const { errorHandler, notFoundHandler } = require('./middleware/errors');
 
 const app = express();
 
+// Hosts like Render sit behind one proxy hop; trust it so req.ip (and the rate limiter) see the
+// real client address instead of counting every visitor as the proxy.
+app.set('trust proxy', 1);
+
 app.use(
   cors({
     origin: true,

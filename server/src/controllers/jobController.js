@@ -2,8 +2,9 @@ const { createJob, listJobs, findJobById, updateJob } = require("../services/sta
 
 async function createJobController(req, res, next) {
   try {
+    // Use the validated body so unknown fields are stripped and defaults applied.
     const job = await createJob({
-      ...req.body,
+      ...req.validated.body,
       workflow_spec_id: "default-hiring-workflow"
     });
     res.status(201).json({ success: true, data: { job } });
@@ -37,7 +38,7 @@ async function getJobController(req, res, next) {
 
 async function updateJobController(req, res, next) {
   try {
-    const job = await updateJob(req.params.id, req.body);
+    const job = await updateJob(req.params.id, req.validated.body);
     if (!job) {
       const error = new Error("Job not found");
       error.statusCode = 404;

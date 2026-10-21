@@ -10,6 +10,15 @@ async function bootstrap() {
   app.listen(env.PORT, () => {
     // eslint-disable-next-line no-console
     console.log(`Server listening on http://localhost:${env.PORT}`);
+
+    if (env.SEED_DEMO_DATA) {
+      // Goes through the real API so the demo data is produced by the agent pipeline.
+      const { seedDemo } = require("../scripts/seed-demo");
+      seedDemo({ apiUrl: `http://127.0.0.1:${env.PORT}` }).catch((error) => {
+        // eslint-disable-next-line no-console
+        console.error("Demo data seeding failed:", error.message);
+      });
+    }
   });
 }
 
